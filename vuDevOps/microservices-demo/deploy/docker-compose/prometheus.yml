@@ -19,7 +19,7 @@ scrape_configs:
   - job_name: "frontend"
     metrics_path: "metrics"
     static_configs:
-      - targets: ["145.108.225.17:9090"]
+      - targets: ["localhost:9090"]
 
   # The job name assigned to scraped metrics by default.
   - job_name: "catalogue"
@@ -27,36 +27,36 @@ scrape_configs:
     # List of labeled statically configured targets for this job.
     static_configs:
       # The targets specified by the static config.
-      - targets: ["145.108.225.17:9091"]
+      - targets: ["localhost:9091"]
 
   - job_name: "payment"
     static_configs:
-      - targets: ["145.108.225.17:9097"]
+      - targets: ["localhost:9097"]
 
   - job_name: "user"
     static_configs:
-      - targets: ["145.108.225.17:9098"]
+      - targets: ["localhost:9098"]
 
   - job_name: "orders"
     # The HTTP resource path on which to fetch metrics from targets.
     metrics_path: "metrics"
     static_configs:
-      - targets: ["145.108.225.17:9096"]
+      - targets: ["localhost:9096"]
 
   - job_name: "cart"
     metrics_path: "metrics"
     static_configs:
-      - targets: ["145.108.225.17:9092"]
+      - targets: ["localhost:9092"]
 
   - job_name: "shipping"
     metrics_path: "metrics"
     static_configs:
-      - targets: ["145.108.225.17:9094"]
+      - targets: ["localhost:9094"]
 
   - job_name: "queue-master"
     metrics_path: "prometheus"
     static_configs:
-      - targets: ["145.108.225.17:9095"]
+      - targets: ["localhost:9095"]
 
   # - job_name: "node-exporter"
   #   metrics_path: "metrics"
@@ -66,17 +66,18 @@ scrape_configs:
   - job_name: "scaphandre"
     metrics_path: "metrics"
     static_configs:
-      - targets: ["145.108.225.17:8081"]
+      - targets: ["localhost:8081"]
 
   - job_name: "cadvisor"
+    scrape_interval: 5s
     metrics_path: "metrics"
     static_configs:
-      - targets: ["145.108.225.17:8082"]
+      - targets: ["cadvisor:8080"]
 
   - job_name: "node-exporter"
     metrics_path: "metrics"
     static_configs:
-      - targets: ["145.108.225.7:9100"]
+      - targets: ["localhost:9100"]
       
   # TRAINTICKET MONITORING
   # - job_name: "ts-ui-dashboard"
@@ -88,9 +89,6 @@ scrape_configs:
   - job_name: "ts-scaphandre"
     metrics_path: "metrics"
     static_configs:
-      - targets: ["145.108.225.16:8081"]
+      - targets: ["localhost:8081"]
 
-  - job_name: "ts-cadvisor"
-    metrics_path: "metrics"
-    static_configs:
-      - targets: ["145.108.225.16:8082"]
+  

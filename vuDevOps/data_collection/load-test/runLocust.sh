@@ -31,13 +31,13 @@ do_check() {
 
   # Check scenario
   if [ "$SCENARIO" == "scenario_A" ]; then
-    LOCUST_FILE="../vuDevOps/data_collection/load-test/sockshop_scenario_a_locust.py"
+    LOCUST_FILE="sockshop_scenario_a_locust.py"
     echo "Scenario A: Using Locust file $LOCUST_FILE"
   elif [ "$SCENARIO" == "scenario_B" ]; then
-    LOCUST_FILE="../vuDevOps/data_collection/load-test/sockshop_scenario_b_locust.py"
+    LOCUST_FILE="sockshop_scenario_b_locust.py"
     echo "Scenario B: Using Locust file $LOCUST_FILE"
   else
-    LOCUST_FILE="../vuDevOps/data_collection/load-test/locustfile.py"
+    LOCUST_FILE="locustfile.py"
     echo "Default Locust file: $LOCUST_FILE"
   fi
 }
@@ -65,7 +65,7 @@ Usage:
 Options:
   -d  Delay before starting
   -h  Target host url, e.g. http://localhost/ - specify only the IP of the host (no http and /)
-      We run: ./runLocust.sh -h 145.108.225.16:9099
+      We run: ./runLocust.sh -h localhost:9099
   -c  Number of users (default 2)
   -r  Duration of RUNTIME (default 10)
   -l  Load FILE

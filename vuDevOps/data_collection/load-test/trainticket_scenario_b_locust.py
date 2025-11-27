@@ -21,7 +21,7 @@ class BookTicketUserBehavior(TaskSet):
         self.email = ""
         self.bearer = ""
         self.user_id = ""
-        self.host = "http://145.108.225.16:8080"
+        self.host = "localhost:8080"
         self.contactid = ""
         self.orderid = ""
         self.paid_orderid = ""
@@ -297,7 +297,7 @@ class BookTicketUserBehavior(TaskSet):
 
     @task
     def browse_tickets(self):
-        users = self.read_users_from_csv("../vuDevOps/data_collection/load-test/users.csv")
+        users = self.read_users_from_csv("users.csv")
         user = random.choice(users)
         self.addUser(user)
         

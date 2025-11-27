@@ -18,9 +18,9 @@ cpu_temperature_readings2 = []
 def generate_load():
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     #Send traffic against the front-end service (ACTUALLY, send it to edge-router (why?))
-    print('\033[92m'+ timestamp + f' Sending traffic to the target system at 145.108.225.16:9099' + '\033[0m')
+    print('\033[92m'+ timestamp + f' Sending traffic to the target system at localhost:9099' + '\033[0m')
     
-    process =  subprocess.Popen(f"./load-test/runLocust.sh -h 145.108.225.16:9099 -r {int(900)}s", shell=True, preexec_fn=os.setsid)
+    process =  subprocess.Popen(f"./load-test/runLocust.sh -h localhost:9099 -r {int(900)}s", shell=True, preexec_fn=os.setsid)
     # Locust needs a few seconds to deploy all traffic
     time.sleep(10)
     return process
@@ -105,7 +105,7 @@ if __name__ == "__main__":
   
     command = (
         f"python3 ./metrics/get_metrics.py " 
-        f"--ip 145.108.225.16:30000 "
+        f"--ip localhost:30000 "
         f"--start {start_time} "
         f"--end {end_time} "
         f"--output {result_csv_path}"

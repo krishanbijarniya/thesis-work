@@ -49,7 +49,7 @@ config = {
             "metrics_path": "metrics",
             "static_configs": [
                 {
-                    "targets": ["145.108.225.16:9099"]
+                    "targets": ["localhost:9099"]
                 }
             ]
         },
@@ -57,7 +57,7 @@ config = {
             "job_name": "catalogue",
             "static_configs": [
                 {
-                    "targets": ["145.108.225.16:9091"]
+                    "targets": ["localhost:9091"]
                 }
             ]
         },
@@ -65,7 +65,7 @@ config = {
             "job_name": "payment",
             "static_configs": [
                 {
-                    "targets": ["145.108.225.16:9097"]
+                    "targets": ["localhost:9097"]
                 }
             ]
         },
@@ -73,7 +73,7 @@ config = {
             "job_name": "user",
             "static_configs": [
                 {
-                    "targets": ["145.108.225.16:9098"]
+                    "targets": ["localhost:9098"]
                 }
             ]
         },
@@ -82,7 +82,7 @@ config = {
             "metrics_path": "metrics",
             "static_configs": [
                 {
-                    "targets": ["145.108.225.16:9096"]
+                    "targets": ["localhost:9096"]
                 }
             ]
         },
@@ -91,7 +91,7 @@ config = {
             "metrics_path": "metrics",
             "static_configs": [
                 {
-                    "targets": ["145.108.225.16:9092"]
+                    "targets": ["localhost:9092"]
                 }
             ]
         },
@@ -100,7 +100,7 @@ config = {
             "metrics_path": "metrics",
             "static_configs": [
                 {
-                    "targets": ["145.108.225.16:9094"]
+                    "targets": ["localhost:9094"]
                 }
             ]
         },
@@ -109,7 +109,7 @@ config = {
             "metrics_path": "prometheus",
             "static_configs": [
                 {
-                    "targets": ["145.108.225.16:9095"]
+                    "targets": ["localhost:9095"]
                 }
             ]
         },
@@ -127,7 +127,7 @@ config = {
             "metrics_path": "metrics",
             "static_configs": [
                 {
-                    "targets": ["145.108.225.16:8081"]
+                    "targets": ["localhost:8081"]
                 }
             ]
         },
@@ -136,7 +136,7 @@ config = {
             "metrics_path": "metrics",
             "static_configs": [
                 {
-                    "targets": ["145.108.225.16:8082"]
+                    "targets": ["localhost:8082"]
                 }
             ]
         },

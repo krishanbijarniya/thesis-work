@@ -1,13 +1,18 @@
-version: '3.9'
-
-services:  
+services:
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:latest
     container_name: cadvisor
     ports:
-      - 8082:8080  
+      - "8082:8080"
+    networks:
+      - docker-compose_my-network
     volumes:
       - /:/rootfs:ro
       - /var/run:/var/run:rw
       - /sys:/sys:ro
       - /var/lib/docker/:/var/lib/docker:ro
+
+networks:
+  docker-compose_my-network:
+    external: true
+
